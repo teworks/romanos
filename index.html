@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a91520">
+  <meta name="description" content="Peça na Romanos Pizzaria. Confira nosso cardápio e faça seu pedido.">
+  <title>Pizzaria Romanos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a class="brand" href="#" aria-label="Romanos Pizzaria - início">
+      <img
+        class="brand-logo"
+        src="assets/logo-romanos.png"
+        alt="Romanos Pizzaria"
+      >
+    </a>
+
+    <nav class="header-links">
+      <a href="#cardapio" data-i18n="menu">Cardápio</a>
+      <a href="#sobre" data-i18n="about">Nossa casa</a>
+      <a class="header-whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+
+    <button class="login-button" id="loginButton" type="button">Login</button>
+
+    <button class="mobile-cart" id="mobileCartButton" type="button" aria-label="Abrir carrinho">
+      🛒 <span id="mobileCartCount">0</span>
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-label="Destaques Romanos">
+    <div class="hero-slider" id="heroSlider">
+
+      <div class="hero-slide active">
+        <img src="assets/pizza.png" alt="Destaque Romanos Pizzaria">
+      </div>
+
+      <div class="hero-slide">
+        <img src="assets/pizza-doce.png" alt="Pizza doce">
+      </div>
+
+      <div class="hero-shade"></div>
+      <div class="slider-dots" id="sliderDots" aria-label="Selecionar banner"></div>
+
+    </div>
+  </section>
+
+  <section class="store-strip">
+
+    <div class="store-info">
+      <span class="status-dot" id="statusDot"></span>
+      <strong id="storeStatus">Verificando funcionamento...</strong>
+      <span class="store-hours">Hoje: 10h às 00h40</span>
+    </div>
+
+    <div class="store-actions">
+      <a id="whatsappInline" href="#" target="_blank" rel="noopener">◉ WhatsApp</a>
+      <span class="separator">•</span>
+      <span data-i18n="onlineOrder">Faça seu pedido online</span>
+    </div>
+
+  </section>
+
+  <section class="welcome container">
+
+    <div>
+      <span class="welcome-kicker" data-i18n="welcome">BEM-VINDO À ROMANOS</span>
+
+      <h2 data-i18n="welcomeTitle">Qual vai ser o sabor de hoje?</h2>
+
+      <p data-i18n="welcomeText">
+        Encontre seu favorito ou descubra algo novo no nosso cardápio.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="ordering container" id="cardapio">
+
+    <div class="menu-column">
+
+      <div class="menu-toolbar">
+
+        <label class="search-box">
+
+          <button
+            class="search-submit"
+            id="searchButton"
+            type="button"
+            aria-label="Buscar"
+          >
+            ⌕
+          </button>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Digite para buscar um item..."
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+          >
+
+          <kbd>⌘ K</kbd>
+
+        </label>
+
+        <button
+          class="filter-button"
+          id="clearSearch"
+          type="button"
+          data-i18n="clearSearch"
+        >Limpar</button>
+
+      </div>
+
+      <nav
+        class="category-nav"
+        id="categoryNav"
+        aria-label="Categorias do cardápio"
+      ></nav>
+
+      <div class="section-heading" id="featuredHeading">
+
+        <div>
+          <span class="eyebrow dark">OS QUERIDINHOS</span>
+          <h2>Mais pedidos <span>★</span></h2>
+        </div>
+
+        <span class="section-note">Destaques do cardápio</span>
+
+      </div>
+
+      <div class="product-grid featured-grid" id="featuredGrid"></div>
+
+      <div id="menuSections"></div>
+
+    </div>
+
+    <aside class="cart-panel" id="cartPanel">
+
+      <div class="cart-heading">
+
+        <div>
+          <span class="cart-icon">🛒</span>
+          <h2 data-i18n="cartTitle">Seu carrinho</h2>
+        </div>
+
+        <span class="cart-count" id="cartCount">0 itens</span>
+
+      </div>
+
+      <div class="cart-items" id="cartItems">
+
+        <div class="empty-cart">
+          <span>🛍️</span>
+
+          <strong data-i18n="emptyCart">Seu carrinho está vazio</strong>
+
+          <p data-i18n="emptyCartText">
+            Escolha seus favoritos no cardápio para começar.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="cart-summary">
+
+        <div class="subtotal">
+          <span data-i18n="subtotal">Subtotal</span>
+          <strong id="cartSubtotal">R$ 0,00</strong>
+        </div>
+
+        <p class="delivery-note" data-i18n="deliveryNote">
+          A taxa de entrega será calculada na próxima etapa.
+        </p>
+
+        <button
+          class="checkout-button"
+          id="checkoutButton"
+          type="button"
+          disabled
+        >
+          <span data-i18n="continueOrder">CONTINUAR PEDIDO</span>
+          <span></span>
+        </button>
+
+        <small data-i18n="orderConfirmation">
+          Pedido sujeito à confirmação da loja.
+        </small>
+
+      </div>
+
+    </aside>
+
+  </section>
+
+  <section class="about-section" id="sobre">
+
+    <div class="container about-inner">
+
+      <div>
+        <span class="eyebrow">ROMANOS PIZZARIA</span>
+
+        <h2>
+          Qualidade no sabor<br>
+          e no atendimento.
+        </h2>
+
+        <p>
+          Escolha, peça e aproveite. A Romanos prepara seu pedido com carinho.
+        </p>
+      </div>
+
+      <div class="about-seal">
+        ROMANOS<br>
+        <strong>★</strong><br>
+        PIZZARIA
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+
+  <div class="container">
+
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">R</span>
+
+      <span class="brand-copy">
+        <strong>ROMANOS</strong>
+        <small>PIZZARIA</small>
+      </span>
+    </a>
+
+    <span>
+      © <span id="year"></span> Romanos Pizzaria. Todos os direitos reservados.
+    </span>
+
+  </div>
+
+</footer>
+
+<!-- Seleção do idioma -->
+<div class="language-backdrop" id="languageModal" aria-hidden="true">
+
+  <section
+    class="language-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="languageTitle"
+  >
+
+    <img src="assets/logo-romanos.png" alt="Romanos Pizzaria">
+
+    <span class="language-kicker">BEM-VINDO À ROMANOS</span>
+
+    <h2 id="languageTitle">Escolha seu idioma</h2>
+
+    <p>Selecione o idioma de sua preferência para continuar.</p>
+
+    <div class="language-options">
+
+      <button
+        type="button"
+        class="language-option"
+        data-language="pt-BR"
+      >
+        <span>🇧🇷</span>
+        <span>Português</span>
+      </button>
+
+      <button
+        type="button"
+        class="language-option"
+        data-language="es"
+      >
+        <span>🇪🇸</span>
+        <span>Español</span>
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+<div class="modal-backdrop" id="productModal" aria-hidden="true">
+
+  <section
+    class="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <button
+      class="modal-close"
+      id="closeModal"
+      type="button"
+      aria-label="Fechar"
+    >×</button>
+
+    <span class="modal-kicker">PERSONALIZE SEU PEDIDO</span>
+
+    <h2 id="modalTitle">Produto</h2>
+
+    <p id="modalDescription"></p>
+
+    <div id="sizeOptions" class="size-options"></div>
+
+    <div class="modal-quantity">
+      <span>Quantidade</span>
+
+      <div>
+        <button id="qtyMinus" type="button">−</button>
+        <strong id="modalQty">1</strong>
+        <button id="qtyPlus" type="button">+</button>
+      </div>
+    </div>
+
+    <button
+      class="modal-add-button"
+      id="modalAddButton"
+      type="button"
+    >ADICIONAR AO CARRINHO</button>
+
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
